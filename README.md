@@ -5,6 +5,12 @@ Custom Lovelace card for Home Assistant to display departures from the
 
 Designed for dashboards, tablets and wall panels.
 
+> ⚠️ **Card type: `custom:reniko-db-infoscreen-card`.** The `ha-db_infoscreen`
+> integration ships its own card and registers it as `db-infoscreen-card` on
+> every page. Two cards cannot share one element name, and whichever script
+> loads first wins, so this card uses its own name. The file name
+> (`db-infoscreen-card.js`) stays the same; dashboards must use the new type.
+
 ---
 
 ## ✨ Features
@@ -101,14 +107,14 @@ Override these if your integration uses different attribute names:
 ### Minimal
 
 ```yaml
-type: custom:db-infoscreen-card
+type: custom:reniko-db-infoscreen-card
 entity: sensor.my_station_departures
 ```
 
 ### With walking time and hide threshold
 
 ```yaml
-type: custom:db-infoscreen-card
+type: custom:reniko-db-infoscreen-card
 entity: sensor.my_station_departures
 walking_time: 10
 hide_before: -5
@@ -120,7 +126,7 @@ This shows all departures where you still have at least −5 minutes buffer
 ### Chronological view
 
 ```yaml
-type: custom:db-infoscreen-card
+type: custom:reniko-db-infoscreen-card
 entity: sensor.my_station_departures
 group_mode: time
 max_items_time: 10
@@ -129,7 +135,7 @@ max_items_time: 10
 ### Filter by line and direction
 
 ```yaml
-type: custom:db-infoscreen-card
+type: custom:reniko-db-infoscreen-card
 entity: sensor.my_station_departures
 filter_lines:
   - "179"
@@ -141,7 +147,7 @@ filter_directions:
 ### Hide delay and unreachable entries
 
 ```yaml
-type: custom:db-infoscreen-card
+type: custom:reniko-db-infoscreen-card
 entity: sensor.my_station_departures
 show_delay: false
 show_unreachable: false
@@ -150,7 +156,7 @@ show_unreachable: false
 ### English labels
 
 ```yaml
-type: custom:db-infoscreen-card
+type: custom:reniko-db-infoscreen-card
 entity: sensor.my_station_departures
 text_no_departures: No departures
 text_reachable: "leave in {min} min"
