@@ -263,7 +263,7 @@ class DBInfoscreenCard extends HTMLElement {
   }
 
   static getConfigElement() {
-    return document.createElement("db-infoscreen-card-editor");
+    return document.createElement("reniko-db-infoscreen-card-editor");
   }
 
   static getStubConfig() {
@@ -478,17 +478,17 @@ class DBInfoscreenCardEditor extends HTMLElement {
 
 // ─── Registration ─────────────────────────────────────────────────────────────
 
-if (!customElements.get("db-infoscreen-card-editor")) {
-  customElements.define("db-infoscreen-card-editor", DBInfoscreenCardEditor);
+if (!customElements.get("reniko-db-infoscreen-card-editor")) {
+  customElements.define("reniko-db-infoscreen-card-editor", DBInfoscreenCardEditor);
 }
 
-if (!customElements.get("db-infoscreen-card")) {
-  customElements.define("db-infoscreen-card", DBInfoscreenCard);
+if (!customElements.get("reniko-db-infoscreen-card")) {
+  customElements.define("reniko-db-infoscreen-card", DBInfoscreenCard);
 }
 
 window.customCards = window.customCards || [];
 window.customCards.push({
-  type: "db-infoscreen-card",
+  type: "reniko-db-infoscreen-card",
   name: "DB Infoscreen Card",
   description: "Displays departures from the ha-db_infoscreen integration.",
   preview: false,
